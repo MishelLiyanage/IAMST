@@ -1,0 +1,12 @@
+date,lpg_rs_per_12_5kg,kerosene_rs_per_litre,electricity_rs_per_kwh,firewood_rs_per_kg,status,note
+2021-01-04,1493,77,10,15,"LPG, kerosene: sourced; electricity, firewood: assumed","Pre-crisis levels. LPG 1493 = price before the Oct 2021 rise (Ceylon Today / Daily News reports)."
+2021-10-11,2675,77,10,15,sourced LPG,"Daily News 11 Oct 2021: https://archives1.dailynews.lk/2021/10/11/local/261613/litro-gas-prices-revised"
+2021-12-21,2675,87,10,15,sourced kerosene,"Ceypetco revision effective 21 Dec 2021, 77 -> 87 (reported by The Morning)"
+2022-04-26,4860,87,10,25,"sourced LPG; assumed firewood","Ada Derana: LPG 2675 -> 4860. Firewood rise is assumed: AFP (6 Jul 2022) reports suppliers doubling prices, no level series found."
+2022-07-11,4910,87,10,35,"sourced LPG; assumed firewood","Ceylon Today: LPG 4910 from 11 Jul 2022"
+2022-08-08,4664,87,10,35,sourced LPG,"News 1st 8 Aug 2022: https://www.newsfirst.lk/2022/08/08/litro-gas-reduces-price-of-12-5-kg-cylinder/"
+2022-08-10,4664,87,22,35,"date sourced; level assumed","PUCSL tariff revision effective 10 Aug 2022 (average +75%, much larger in low bands). Per-kWh level is a simplified assumption; replace with block tariff."
+2022-08-21,4664,340,22,35,sourced kerosene,"News 1st 21 Aug 2022: https://www.newsfirst.lk/2022/08/21/sri-lanka-hikes-kerosene-prices/"
+2022-09-05,4360,340,22,35,inferred LPG,"Level inferred from the Dec 2022 report (+250 to 4610). Exact date and intermediate revisions not verified."
+2022-11-01,4360,365,22,35,"sourced level; approximate date","Hiru News: kerosene +25 to 365 in Nov 2022; day of month not verified"
+2022-12-05,4610,365,22,35,"sourced level; approximate date","Litro +250 to 4610, Dec 2022"

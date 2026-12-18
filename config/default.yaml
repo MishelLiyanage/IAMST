@@ -1,0 +1,81 @@
+# All model parameters. Full-scale settings from the paper; config/pilot.yaml overrides some of them.
+households: 300
+seeds: [1, 2, 3, 4, 5]
+
+periods:
+  calibration: {start: "2021-01-04", weeks: 39}
+  test:        {start: "2022-01-03", weeks: 52}
+
+# ---- population (ASSUMED until HIES 2019 microdata / tables are loaded) ----
+population:
+  sector_share: {urban: 0.18, rural: 0.77, estate: 0.05}
+  quintile_given_sector:
+    urban:  [0.08, 0.12, 0.18, 0.25, 0.37]
+    rural:  [0.21, 0.22, 0.21, 0.20, 0.16]
+    estate: [0.42, 0.30, 0.17, 0.08, 0.03]
+  # weekly expenditure budget Y (Rs, nominal), median by income quintile
+  weekly_budget_median: [9000, 13000, 17000, 23000, 42000]
+  weekly_budget_sigma: 0.20
+  household_size: {values: [2, 3, 4, 5, 6], probs: [0.12, 0.23, 0.34, 0.21, 0.10]}
+  apartment_share: {urban: 0.15, rural: 0.01, estate: 0.0}
+  # P(primary fuel is LPG) by quintile, scaled by sector. Anchored to the reported HIES 2019
+  # gradient (<8% in the lowest tier, ~80% in the highest); the sector factors are assumed.
+  p_lpg_by_quintile: [0.07, 0.18, 0.34, 0.55, 0.80]
+  lpg_sector_factor: {urban: 1.55, rural: 0.85, estate: 0.45}
+  p_electric_given_clean: 0.04
+  p_kerosene_given_not_clean: {urban: 0.30, rural: 0.05, estate: 0.15}
+  p_owns_kerosene_stove: {urban: 0.45, rural: 0.25, estate: 0.45}
+  p_owns_electric_cooker: [0.08, 0.15, 0.25, 0.40, 0.60]
+  p_collects_firewood: {urban: 0.10, rural: 0.65, estate: 0.75}
+  budget_buffer_range: [0.0, 0.5]
+
+# ---- deterministic core ----
+fuels:
+  # mj_per_unit: delivered energy per priced unit; efficiency: stove efficiency
+  lpg:         {price_column: lpg_rs_per_12_5kg,      mj_per_unit: 576.0, efficiency: 0.55, kgco2_per_mj: 0.0631, biogenic: false}
+  firewood:    {price_column: firewood_rs_per_kg,     mj_per_unit: 15.0,  efficiency: 0.15, kgco2_per_mj: 0.112,  biogenic: true}
+  kerosene:    {price_column: kerosene_rs_per_litre,  mj_per_unit: 35.0,  efficiency: 0.40, kgco2_per_mj: 0.0719, biogenic: false}
+  electricity: {price_column: electricity_rs_per_kwh, mj_per_unit: 3.6,   efficiency: 0.75, kgco2_per_mj: 0.167,  biogenic: false}
+# kgco2_per_mj: IPCC 2006 default combustion factors for LPG, kerosene, wood; grid factor (~0.6 kg/kWh) is assumed.
+
+core:
+  useful_mj_base: 20.0
+  useful_mj_per_person: 7.5
+  max_cooking_share: 0.07        # affordable if weekly cost <= share * Y * (1 + buffer)
+  collected_firewood_price_factor: 0.25   # imputed cost of self-collected wood
+  burden_threshold: null         # theta; null = 90th percentile of pre-crisis burden
+  drift: {enabled: false, delta: 0.03}    # Equation (5)
+
+llm:
+  backend: ollama                # or "mock" (no model needed; for tests)
+  url: "http://127.0.0.1:11434"  # override with the FUELABM_OLLAMA_URL environment variable
+  model: "qwen2.5:3b-instruct"
+  temperature: 0.7
+  num_predict: 120
+  workers: 4
+  timeout: 300
+  prompt_variant: base           # base | reordered | reworded | masked
+
+memory:
+  reflection_interval: 4         # k
+  recent: 4                      # recent memories shown
+  relevant: 2                    # older shortage memories retrieved
+  window: null                   # null = unlimited; integer = keep only last n weeks
+
+policies:
+  S0:  {}
+  S1:  {lpg_discount: 0.30, lpg_discount_quintiles: [1, 2]}
+  S2a: {lpg_price_multiplier: 1.5, shock_start_week: 8, supply_limits: false}
+  S2b: {lpg_price_multiplier: 1.5, shock_start_week: 8, supply_limits: true}
+  S3+: {solar_subsidy: 0.40}
+  S3-: {solar_subsidy: 0.00}
+  S4:  {fossil_levy: 0.20}
+
+solar:
+  base_subsidy: 0.20
+  cost_rs: 900000
+  eligible_quintiles: [4, 5]
+  decision_every_weeks: 13
+  base_weekly_hazard: 0.02
+  subsidy_elasticity: 4.0
+  electricity_price_factor: 0.35

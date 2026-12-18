@@ -1,0 +1,19 @@
+﻿# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# LLM response cache (regenerable, ~3 MB sqlite)
+cache/
+
+# Raw per-call LLM traces (~15 MB, regenerable with run.py)
+results/logs/
+
+# Large per-household policy CSVs (~95 MB total, regenerable with `run.py policies`)
+results/policies/*.csv
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
