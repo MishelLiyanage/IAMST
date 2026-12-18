@@ -1,0 +1,5 @@
+prompt variant,runs,clean share (%),firewood share (%),kerosene share (%),same choice as base (%)
+base,1,27.1,65.6,7.3,100.0
+masked,1,36.9,57.1,6.0,75.5
+reordered,1,31.9,63.4,4.7,86.8
+reworded,1,29.1,61.8,9.0,79.9

@@ -1,0 +1,226 @@
+{
+  "model": "statistical",
+  "policy": "S0",
+  "seed": 3,
+  "period": "test",
+  "theta": 0.026064694278075992,
+  "seconds": 0.8,
+  "config": {
+    "households": 40,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "periods": {
+      "calibration": {
+        "start": "2021-01-04",
+        "weeks": 39
+      },
+      "test": {
+        "start": "2022-01-03",
+        "weeks": 52
+      }
+    },
+    "population": {
+      "sector_share": {
+        "urban": 0.18,
+        "rural": 0.77,
+        "estate": 0.05
+      },
+      "quintile_given_sector": {
+        "urban": [
+          0.08,
+          0.12,
+          0.18,
+          0.25,
+          0.37
+        ],
+        "rural": [
+          0.21,
+          0.22,
+          0.21,
+          0.2,
+          0.16
+        ],
+        "estate": [
+          0.42,
+          0.3,
+          0.17,
+          0.08,
+          0.03
+        ]
+      },
+      "weekly_budget_median": [
+        9000,
+        13000,
+        17000,
+        23000,
+        42000
+      ],
+      "weekly_budget_sigma": 0.2,
+      "household_size": {
+        "values": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "probs": [
+          0.12,
+          0.23,
+          0.34,
+          0.21,
+          0.1
+        ]
+      },
+      "apartment_share": {
+        "urban": 0.15,
+        "rural": 0.01,
+        "estate": 0.0
+      },
+      "p_lpg_by_quintile": [
+        0.07,
+        0.18,
+        0.34,
+        0.55,
+        0.8
+      ],
+      "lpg_sector_factor": {
+        "urban": 1.55,
+        "rural": 0.85,
+        "estate": 0.45
+      },
+      "p_electric_given_clean": 0.04,
+      "p_kerosene_given_not_clean": {
+        "urban": 0.3,
+        "rural": 0.05,
+        "estate": 0.15
+      },
+      "p_owns_kerosene_stove": {
+        "urban": 0.45,
+        "rural": 0.25,
+        "estate": 0.45
+      },
+      "p_owns_electric_cooker": [
+        0.08,
+        0.15,
+        0.25,
+        0.4,
+        0.6
+      ],
+      "p_collects_firewood": {
+        "urban": 0.1,
+        "rural": 0.65,
+        "estate": 0.75
+      },
+      "budget_buffer_range": [
+        0.0,
+        0.5
+      ]
+    },
+    "fuels": {
+      "lpg": {
+        "price_column": "lpg_rs_per_12_5kg",
+        "mj_per_unit": 576.0,
+        "efficiency": 0.55,
+        "kgco2_per_mj": 0.0631,
+        "biogenic": false
+      },
+      "firewood": {
+        "price_column": "firewood_rs_per_kg",
+        "mj_per_unit": 15.0,
+        "efficiency": 0.15,
+        "kgco2_per_mj": 0.112,
+        "biogenic": true
+      },
+      "kerosene": {
+        "price_column": "kerosene_rs_per_litre",
+        "mj_per_unit": 35.0,
+        "efficiency": 0.4,
+        "kgco2_per_mj": 0.0719,
+        "biogenic": false
+      },
+      "electricity": {
+        "price_column": "electricity_rs_per_kwh",
+        "mj_per_unit": 3.6,
+        "efficiency": 0.75,
+        "kgco2_per_mj": 0.167,
+        "biogenic": false
+      }
+    },
+    "core": {
+      "useful_mj_base": 20.0,
+      "useful_mj_per_person": 7.5,
+      "max_cooking_share": 0.07,
+      "collected_firewood_price_factor": 0.25,
+      "burden_threshold": null,
+      "drift": {
+        "enabled": false,
+        "delta": 0.03
+      }
+    },
+    "llm": {
+      "backend": "ollama",
+      "url": "http://127.0.0.1:11434",
+      "model": "qwen2.5:3b-instruct",
+      "temperature": 0.7,
+      "num_predict": 120,
+      "workers": 4,
+      "timeout": 300,
+      "prompt_variant": "base"
+    },
+    "memory": {
+      "reflection_interval": 4,
+      "recent": 4,
+      "relevant": 2,
+      "window": null
+    },
+    "policies": {
+      "S0": {},
+      "S1": {
+        "lpg_discount": 0.3,
+        "lpg_discount_quintiles": [
+          1,
+          2
+        ]
+      },
+      "S2a": {
+        "lpg_price_multiplier": 1.5,
+        "shock_start_week": 8,
+        "supply_limits": false
+      },
+      "S2b": {
+        "lpg_price_multiplier": 1.5,
+        "shock_start_week": 8,
+        "supply_limits": true
+      },
+      "S3+": {
+        "solar_subsidy": 0.4
+      },
+      "S3-": {
+        "solar_subsidy": 0.0
+      },
+      "S4": {
+        "fossil_levy": 0.2
+      }
+    },
+    "solar": {
+      "base_subsidy": 0.2,
+      "cost_rs": 900000,
+      "eligible_quintiles": [
+        4,
+        5
+      ],
+      "decision_every_weeks": 13,
+      "base_weekly_hazard": 0.02,
+      "subsidy_elasticity": 4.0,
+      "electricity_price_factor": 0.35
+    }
+  },
+  "llm_calls": 0,
+  "llm_cached": 0,
+  "llm_invalid": 0,
+  "fallbacks": 0
+}
